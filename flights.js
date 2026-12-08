@@ -8,25 +8,25 @@
   const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
   const AIRPORTS = {
-    SFO: { name: 'SFO', full: 'San Francisco Intl', ll: [37.6213, -122.3790], drive: 20 },
-    OAK: { name: 'OAK', full: 'Oakland Intl', ll: [37.7126, -122.2197], drive: 40 },
-    SJC: { name: 'SJC', full: 'San Jose Intl', ll: [37.3639, -121.9289], drive: 50 }
+    OAK: { name: 'OAK', full: 'Oakland Intl', ll: [37.7126, -122.2197], drive: 15 },
+    SFO: { name: 'SFO', full: 'San Francisco Intl', ll: [37.6213, -122.3790], drive: 35 },
+    SJC: { name: 'SJC', full: 'San Jose Intl', ll: [37.3639, -121.9289], drive: 30 }
   };
-  // The house: shown only as an icon in the general city area. No address is used anywhere.
-  // General Daly City area only. Never the house address.
-  const HOME = [37.6880, -122.4700];
+  const MAIN = 'OAK';   // the plan: fly into Oakland, the closest airport to the house
+  // The house in Hayward
+  const HOME = (window.TRIP_HOME && window.TRIP_HOME.lat) ? [window.TRIP_HOME.lat, window.TRIP_HOME.lng] : [37.6705, -122.0820];
   const DAYORDER = ['Wed Jul 21', 'Thu Jul 22', 'Fri Jul 23', 'Sat Jul 24', 'Sun Jul 25', 'Mon Jul 26'];
   const GROUP_MIN = 90;      // arrivals within 90 minutes share a van run
   const BAGS_MIN = 30;       // time from landing to curb
   const EARLY_MIN = 150;     // leave the house this long before the first flight in a group
 
   const SAMPLE = [
-    { name: 'Cousin A', arrAirport: 'SFO', arrDate: 'Thu Jul 22', arrTime: '12:40', arrFlight: 'UA 1525', depAirport: 'SFO', depDate: 'Sun Jul 25', depTime: '16:10', depFlight: 'UA 2290' },
-    { name: 'Cousin B', arrAirport: 'SFO', arrDate: 'Thu Jul 22', arrTime: '13:15', arrFlight: 'AA 2418', depAirport: 'SFO', depDate: 'Sun Jul 25', depTime: '15:45', depFlight: 'AA 1977' },
-    { name: 'Cousin C', arrAirport: 'SFO', arrDate: 'Thu Jul 22', arrTime: '13:55', arrFlight: 'DL 1120', depAirport: 'SFO', depDate: 'Sun Jul 25', depTime: '16:30', depFlight: 'DL 2345' },
-    { name: 'Cousin D', arrAirport: 'SFO', arrDate: 'Thu Jul 22', arrTime: '17:20', arrFlight: 'WN 3310', depAirport: 'OAK', depDate: 'Sun Jul 25', depTime: '18:05', depFlight: 'WN 1462' },
+    { name: 'Cousin A', arrAirport: 'OAK', arrDate: 'Thu Jul 22', arrTime: '12:40', arrFlight: 'UA 1525', depAirport: 'OAK', depDate: 'Sun Jul 25', depTime: '16:10', depFlight: 'UA 2290' },
+    { name: 'Cousin B', arrAirport: 'OAK', arrDate: 'Thu Jul 22', arrTime: '13:15', arrFlight: 'AA 2418', depAirport: 'OAK', depDate: 'Sun Jul 25', depTime: '15:45', depFlight: 'AA 1977' },
+    { name: 'Cousin C', arrAirport: 'OAK', arrDate: 'Thu Jul 22', arrTime: '13:55', arrFlight: 'DL 1120', depAirport: 'OAK', depDate: 'Sun Jul 25', depTime: '16:30', depFlight: 'DL 2345' },
+    { name: 'Cousin D', arrAirport: 'OAK', arrDate: 'Thu Jul 22', arrTime: '17:20', arrFlight: 'WN 3310', depAirport: 'OAK', depDate: 'Sun Jul 25', depTime: '18:05', depFlight: 'WN 1462' },
     { name: 'Cousin E', arrAirport: 'OAK', arrDate: 'Thu Jul 22', arrTime: '11:05', arrFlight: 'WN 2207', depAirport: 'OAK', depDate: 'Sun Jul 25', depTime: '17:40', depFlight: 'WN 889' },
-    { name: 'Cousin F', arrAirport: 'SFO', arrDate: 'Wed Jul 21', arrTime: '21:30', arrFlight: 'AS 1311', depAirport: 'SFO', depDate: 'Mon Jul 26', depTime: '09:15', depFlight: 'AS 1290' }
+    { name: 'Cousin F', arrAirport: 'OAK', arrDate: 'Wed Jul 21', arrTime: '21:30', arrFlight: 'AS 1311', depAirport: 'OAK', depDate: 'Mon Jul 26', depTime: '09:15', depFlight: 'AS 1290' }
   ];
 
   /* ---------- helpers ---------- */
@@ -77,8 +77,8 @@
     rows.slice(1).forEach(r => {
       const o = {}; head.forEach((k, i) => { if (k) o[k] = (r[i] || '').trim(); });
       o.arrDate = normDay(o.arrDate); o.depDate = normDay(o.depDate);
-      o.arrAirport = (o.arrAirport || '').toUpperCase().match(/SFO|OAK|SJC/)?.[0] || 'SFO';
-      o.depAirport = (o.depAirport || '').toUpperCase().match(/SFO|OAK|SJC/)?.[0] || 'SFO';
+      o.arrAirport = (o.arrAirport || '').toUpperCase().match(/SFO|OAK|SJC/)?.[0] || MAIN;
+      o.depAirport = (o.depAirport || '').toUpperCase().match(/SFO|OAK|SJC/)?.[0] || o.arrAirport;
       if (o.name) latest.set(o.name.trim().toLowerCase(), o);
     });
     return [...latest.values()];
@@ -91,7 +91,7 @@
       const ap = (isArr ? f.arrAirport : (f.depAirport || f.arrAirport) || '').toUpperCase();
       const d = isArr ? f.arrDate : f.depDate, t = mins(isArr ? f.arrTime : f.depTime);
       return { f, ap, d, t, abs: (dayIdx(d) >= 0 && t != null) ? absMin(d, t) : null };
-    }).filter(x => x.abs != null && x.ap === 'SFO').sort((a, b) => a.abs - b.abs);
+    }).filter(x => x.abs != null && AIRPORTS[x.ap]).sort((a, b) => a.abs - b.abs);
     const out = [];
     items.forEach(x => {
       const g = out.find(g => g.ap === x.ap && g.d === x.d && x.abs - g.first <= GROUP_MIN);
@@ -168,7 +168,7 @@
       L.control.zoom({ position: 'bottomright' }).addTo(map);
     }
     layers.forEach(l => map.removeLayer(l)); layers = []; vans = [];
-    const used = ['SFO'];   // the plan is SFO to our place
+    const used = [MAIN].concat(Object.keys(AIRPORTS).filter(c => c !== MAIN && data.some(f => (f.arrAirport || '').toUpperCase() === c)));   // Oakland, plus any other airport someone lands at
     const home = L.marker(HOME, { icon: L.divIcon({ className: '', html: '<div class="fart house">' + HOUSE_ART + '<b>Our place</b></div>', iconSize: [48, 72], iconAnchor: [24, 50] }), title: 'Our place', zIndexOffset: 500 }).addTo(map);
     layers.push(home);
     const bounds = [HOME];
@@ -238,9 +238,9 @@
     const booked = all.find(q => /^booked/i.test(q.status || ''));
     if (booked) return '<div class="getthere"><div class="gopt best"><i>Booked ✓</i><b>' + esc(booked.vehicle || booked.title) + '</b><span>' +
       esc(booked.title.split(' – ')[0]) + (booked.seats && /^\d+$/.test(booked.seats) ? ' · ' + esc(booked.seats) + ' seats' : '') +
-      '. Pickup at SFO arrivals and back to SFO on Sunday. Pickup times follow the shuttle window below.</span></div></div>';
+      '. Pickup at Oakland (OAK) arrivals and back to OAK on Sunday. Pickup times follow the shuttle window below.</span></div></div>';
     const ideas = [...new Set(all.map(q => (q.vehicle || '').split(',')[0].replace(/\s*\(\d+\)/g, '').trim()).filter(Boolean))];
-    return '<div class="getthere"><div class="gopt best"><i>The plan</i><b>One ride from SFO to our place</b><span>A private ride for the whole crew, straight from SFO arrivals to the house in Daly City (about 20 minutes), and back to SFO on Sunday.</span>' +
+    return '<div class="getthere"><div class="gopt best"><i>The plan</i><b>One ride from Oakland (OAK) to our place</b><span>A private ride for the whole crew, straight from OAK arrivals to the house in Hayward (about 15 minutes), and back to OAK on Sunday.</span>' +
       (ideas.length ? '<div class="ideas"><em>Options we’re looking at</em>' + ideas.map(v => '<span>' + esc(v) + '</span>').join('') + '</div>' : '') +
       '<span class="soon">Final ride details show up here once it’s booked.</span></div></div>';
   }
@@ -265,7 +265,7 @@
     if (!rows.length) return '<div class="empty">Nothing here yet.</div>';
     return '<div class="brow hd"><span>TIME</span><span>COUSIN</span><span>FLIGHT</span><span class="ap">AIRLINE</span></div>' +
       rows.map(r => '<div class="brow"><span class="tm">' + clock(r.t).replace(' ', '') + '<span class="dy">' + esc(r.d.replace(/ Jul /, ' ')) + '</span></span><span>' + esc(r.f.name) +
-        '</span><span>' + flightLink(r.fl) + '</span><span class="ap">' + esc(airlineOf(r.fl) || (r.ap !== 'SFO' ? r.ap : '\u2014')) + '</span></div>').join('');
+        '</span><span>' + flightLink(r.fl) + '</span><span class="ap">' + esc(airlineOf(r.fl) || (r.ap !== MAIN ? r.ap : '\u2014')) + '</span></div>').join('');
   }
 
   function render() {
@@ -296,12 +296,12 @@
   sheet.innerHTML =
     '<div class="fwrap">' +
     '<div class="fhead"><h2 id="fTitle">Flights <span>&amp; vans</span></h2><button class="fx" id="fClose" type="button">&#10005; Back</button></div>' +
-    '<div class="fsub">Land close together, ride together. Add your flight and we’ll line everyone up for the shuttle.</div>' +
+    '<div class="fsub">Fly into <b>Oakland (OAK)</b>. It’s about 15 minutes from the house. Land close together, ride together, and add your flight so we can line everyone up for the van.</div>' +
     '<button class="fadd" id="fJump" type="button">+ Add my flight</button>' +
     '<div class="fsample" id="fSample">Sample flights · real ones show up once the form is connected</div>' +
     '<div class="fmap" id="fmap" role="region" aria-label="Map: airports, the Sprinter van route and our place"></div>' +
-    '<div class="fmapnote">The house icon marks the general Daly City area. We’ll share the address closer to the trip.</div>' +
-    '<div class="fsec"><h3>SFO to our place</h3><p class="lead">The house is in Daly City, about 9 miles from SFO.</p><div id="fPlan"></div></div>' +
+    '<div class="fmapnote">The house icon is our place in Hayward. Oakland is the closest airport; SFO is about 35 minutes away.</div>' +
+    '<div class="fsec"><h3>OAK to our place</h3><p class="lead">The house is in Hayward, about 10 miles from Oakland airport (about 15 minutes). From SFO it’s about 25 miles (35+ minutes).</p><div id="fPlan"></div></div>' +
     '<div class="fsec"><div id="fSweet"></div></div>' +
     '<div class="fsec"><h3>Airport pickups</h3><p class="lead">Arrivals within 90 minutes at the same airport share one van run. We wait for the last flight, plus about 30 minutes for bags.</p><div class="runs" id="fRuns"></div></div>' +
     '<div class="fsec"><h3>Arrivals board</h3><p class="lead">Tap a flight number for live status on trip day.</p><div class="board" id="fArr"></div></div>' +
@@ -311,13 +311,13 @@
       '<form class="fform" id="fForm" novalidate>' +
         '<label>Your name<select class="ffield" id="fPick"></select></label>' +
         '<input class="ffield" name="name" id="fName" autocomplete="given-name" placeholder="Type your first name" hidden>' +
-        '<div class="grp">Landing at SFO</div>' +
-        '<div class="fgrid"><label>Airline<select class="ffield" name="arrAirline">' + airlineOpts + '</select></label>' +
+        '<div class="grp">Landing</div>' +
+        '<div class="fgrid">' + '<label>Airport<select class="ffield" name="arrAirport"><option value="OAK">Oakland (OAK) · best</option><option value="SFO">San Francisco (SFO)</option><option value="SJC">San Jose (SJC)</option></select></label>' + '<label>Airline<select class="ffield" name="arrAirline">' + airlineOpts + '</select></label>' +
         '<label>Day<select class="ffield" name="arrDate">' + opt(['Thu Jul 22', 'Wed Jul 21', 'Fri Jul 23']) + '</select></label>' +
         '<label>Lands at<input class="ffield" name="arrTime" type="time" required></label>' +
         '<label>Flight #<input class="ffield" name="arrFlight" placeholder="1525" inputmode="text" autocapitalize="characters"></label></div>' +
-        '<div class="grp">Flying home from SFO</div>' +
-        '<div class="fgrid"><label>Airline<select class="ffield" name="depAirline">' + airlineOpts + '</select></label>' +
+        '<div class="grp">Flying home</div>' +
+        '<div class="fgrid">' + '<label>Airport<select class="ffield" name="depAirport"><option value="OAK">Oakland (OAK) · best</option><option value="SFO">San Francisco (SFO)</option><option value="SJC">San Jose (SJC)</option></select></label>' + '<label>Airline<select class="ffield" name="depAirline">' + airlineOpts + '</select></label>' +
         '<label>Day<select class="ffield" name="depDate">' + opt(['Sun Jul 25', 'Sat Jul 24', 'Mon Jul 26']) + '</select></label>' +
         '<label>Takes off<input class="ffield" name="depTime" type="time"></label>' +
         '<label>Flight #<input class="ffield" name="depFlight" placeholder="2290" inputmode="text" autocapitalize="characters"></label></div>' +
@@ -356,7 +356,7 @@
     const pop = window.cousinsPop || (o => { note.textContent = o.title + '. ' + (o.msg || ''); });
     const name = f.name.trim(), key = name.toLowerCase();
     let sent = {}; try { sent = JSON.parse(localStorage.getItem('cousins-flight-names') || '{}'); } catch (x) {}
-    f.arrAirport = 'SFO'; f.depAirport = 'SFO';
+    f.arrAirport = f.arrAirport || MAIN; f.depAirport = f.depAirport || f.arrAirport;
     const withCode = (code, num) => { num = String(num || '').trim().toUpperCase(); if (!num) return ''; if (!code || code === 'other' || /^[A-Z0-9]{2}\s*\d/.test(num) && /[A-Z]/.test(num.slice(0, 2))) return num; return code + ' ' + num.replace(/^\D+/, ''); };
     f.arrFlight = withCode(f.arrAirline, f.arrFlight); f.depFlight = withCode(f.depAirline, f.depFlight);
     const send = () => {
