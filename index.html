@@ -109,6 +109,7 @@
   .mapcover:focus-visible, .mapx:focus-visible { outline: 3px solid #fff; outline-offset: -4px; }
   .homepin { width: 38px; height: 38px; border-radius: 50%; background: #fff; color: #120B27; border: 2px solid #120B27; display: grid; place-items: center; box-shadow: 0 4px 12px rgba(0,0,0,.45); }
   .homepin svg { width: 22px; height: 22px; }
+  .bartpin { width: 44px; height: 22px; border-radius: 11px; background: #0099D8; color: #fff; border: 2px solid #fff; display: grid; place-items: center; font: 800 10px/1 DM; letter-spacing: .06em; box-shadow: 0 3px 8px rgba(0,0,0,.4); }
   .pin { width: 30px; height: 30px; border-radius: 50%; background: var(--gold); color: var(--night); display: flex; align-items: center; justify-content: center;
          font: 700 14px/1 DM; border: 2px solid #120B27; box-shadow: 0 4px 12px rgba(0,0,0,.45); }
   .pin.thu { background: var(--coral); } .pin.fri { background: var(--gold); } .pin.sat { background: var(--teal); } .pin.sun { background: #FF9FBE; }
@@ -166,6 +167,9 @@
   .cdpanel .crew { margin-top: 3%; }
   .cdpanel .crewrow { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px 2px; overflow: visible; padding-top: 6px; }
   .cdpanel .mate { width: auto; min-width: 0; }
+  .cdpanel .fam { grid-column: span var(--n); display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 2px; padding: 3px 0 2px; border-radius: 14px; background: rgba(255,200,87,.12); box-shadow: inset 0 0 0 1px rgba(255,200,87,.35); }
+  .cdpanel .mate.kid .av { transform: scale(.86); }
+  .crew .cknum { letter-spacing: .14em; color: #fff; }
   .cdpanel .mate .av { width: calc(var(--W) * .075); height: calc(var(--W) * .075); font-size: calc(var(--W) * .034); border-width: 1.5px; }
   .cdpanel .mate small { margin-top: 2px; font-size: calc(var(--W) * .019); }
   .cdpanel .btnrow { flex-wrap: nowrap; margin-top: 3%; }
@@ -593,7 +597,7 @@
       '<div class="num" id="cd-days">0</div><div class="days">DAYS</div>' +
       '<div class="clock" role="timer" aria-live="off"><div><b id="cd-h">00</b><span>HRS</span></div><div><b id="cd-m">00</b><span>MIN</span></div><div><b id="cd-s">00</b><span>SEC</span></div></div>' +
       '<div id="wx"></div>' +
-      '<div class="crew" aria-labelledby="crewK"><div class="ck" id="crewK">WHO’S COMING</div><div class="crewrow" id="crewRow"></div></div>' +
+      '<div class="crew" aria-labelledby="crewK"><div class="ck" id="crewK">WHO’S COMING<span class="cknum" id="crewCount"></span></div><div class="crewrow" id="crewRow"></div></div>' +
       '<div class="btnrow"><a class="btn" href="cousins-trip.ics" download="cousins-trip.ics">+ iPhone calendar</a><a class="btn ghost" href="' + esc(gcal) + '" target="_blank" rel="noopener">+ Google Calendar</a></div>' +
       '</div>',
     map: () =>
@@ -711,10 +715,14 @@
         .bindPopup('<b>' + esc(p.what) + '</b>' + esc(p.when) + '<br><a href="#p' + (i + 1) + '" data-go="' + i + '">See the page &rarr;</a>');
       pts.push(p.map);
     });
-    // Our place: general Daly City area only, details to come
-    const HOME = [37.6880, -122.4700];
-    L.marker(HOME, { icon: L.divIcon({ className: '', html: '<div class="homepin"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg></div>', iconSize: [38, 38], iconAnchor: [19, 19] }), title: 'Our place, Daly City' })
-      .addTo(map).bindPopup('<b>Our place</b>Daly City &middot; details to come');
+    // Our place: the Hayward house, shown at the general area near Hayward BART (exact address not shared)
+    const HOME = [37.6705, -122.0820];
+    L.marker(HOME, { icon: L.divIcon({ className: '', html: '<div class="homepin"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg></div>', iconSize: [38, 38], iconAnchor: [19, 19] }), title: 'Our place, Hayward' })
+      .addTo(map).bindPopup('<b>Our place</b>Hayward &middot; 8 bedrooms, 7.5 baths<br>About a 10-min walk to Hayward BART, then about 35 min to downtown SF');
+    const BART_HAYWARD = [37.6699, -122.0870];
+    L.marker(BART_HAYWARD, { icon: L.divIcon({ className: '', html: '<div class="bartpin">BART</div>', iconSize: [44, 22], iconAnchor: [50, -8] }), title: 'Hayward BART' })
+      .addTo(map).bindPopup('<b>Hayward BART</b>Direct Green line to downtown SF, about 32 min to Embarcadero');
+    pts.push(BART_HAYWARD);
     pts.push(HOME);
     map.fitBounds(pts, { padding: [24, 24] });
     // Locked by default so swipes move between pages; "Tap to explore" unlocks pan and zoom, "Done" locks it again
@@ -1105,10 +1113,27 @@
     window.cousinsNames = () => people().map(m => m.name);
     const badge = (m, big) => '<div class="av' + (big ? ' big' : '') + ring(m) + '" style="--c:' + colorOf(m.name) + (m.photo ? ';background-image:url(' + esc(m.photo) + ')' : '') + '">' +
       (m.photo ? '' : esc(m.name.slice(0, 1).toUpperCase())) + (big && !m.photo ? '<span class="cam" aria-hidden="true">+</span>' : '') + '</div>';
+    /* families: kids sit right after their parents; everyone else keeps roster order */
+    const FAM = (C.families || []).map(f => ({ parents: (f.parents || []).map(n => n.toLowerCase()), kids: (f.kids || []).map(n => n.toLowerCase()) }));
+    const KIDS = new Set(FAM.flatMap(f => f.kids));
+    function groups(list) {
+      const by = new Map(list.map(m => [m.name.toLowerCase(), m])), used = new Set(), out = [];
+      list.forEach(m => {
+        const k = m.name.toLowerCase(); if (used.has(k)) return;
+        const f = FAM.find(f => f.parents.includes(k) || f.kids.includes(k));
+        if (f) { const g = f.parents.concat(f.kids).filter(n => by.has(n) && !used.has(n)).map(n => by.get(n)); g.forEach(x => used.add(x.name.toLowerCase())); out.push(g.length > 1 ? g : g[0]); }
+        else { used.add(k); out.push(m); }
+      });
+      return out;
+    }
+    const ordered = list => groups(list).flat();
+    const mateBtn = m => '<button type="button" class="mate' + (isOut(m) ? ' out' : '') + (KIDS.has(m.name.toLowerCase()) ? ' kid' : '') + '" data-crew="open">' + badge(m) + '<small>' + esc(m.name) + '</small></button>';
     function render() {
-      const list = people();
+      const list = ordered(people());
+      const going = list.filter(m => !isOut(m)), kids = going.filter(m => KIDS.has(m.name.toLowerCase())).length, adults = going.length - kids;
+      if ($('crewCount')) $('crewCount').textContent = ' · ' + adults + ' adult' + (adults === 1 ? '' : 's') + ' · ' + kids + ' kid' + (kids === 1 ? '' : 's');
       const row = $('crewRow');
-      if (row) row.innerHTML = list.map(m => '<button type="button" class="mate' + (isOut(m) ? ' out' : '') + '" data-crew="open">' + badge(m) + '<small>' + esc(m.name) + '</small></button>').join('') +
+      if (row) row.innerHTML = groups(people()).map(g => Array.isArray(g) ? '<div class="fam" style="--n:' + g.length + '">' + g.map(mateBtn).join('') + '</div>' : mateBtn(g)).join('') +
         '<button type="button" class="mate add" data-crew="open" aria-label="See everyone"><div class="av">&rarr;</div><small>See all</small></button>';
       $('crewGrid').innerHTML = list.map(m => '<button type="button" class="cm' + (isOut(m) ? ' out' : '') + '" data-who="' + esc(m.name) + '" aria-label="' + esc(m.name) + (m.photo ? ', change photo' : ', add a photo') + '">' + badge(m, true) +
         '<b>' + esc(m.name) + '</b><i>' + (isOut(m) ? 'Can’t make it' : m.photo ? '' : 'Add a photo') + '</i></button>').join('') +
