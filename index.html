@@ -200,22 +200,31 @@
   .acard .arow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .acard a.popbtn { display: grid; place-items: center; text-decoration: none; }
   /* countdown page: room for weather + crew wall */
-  .cdpanel .script { font-size: calc(var(--W) * .075); }
-  .cdpanel .num { font-size: calc(var(--W) * .24); }
-  .cdpanel .days { font-size: calc(var(--W) * .085); }
-  .cdpanel .clock b { font-size: calc(var(--W) * .065); }
-  .cdpanel .wx { margin-top: 2.5%; padding: 1.6% 4%; font-size: calc(var(--W) * .029); }
-  .cdpanel .wx b { font-size: calc(var(--W) * .07); }
+  .cdpanel .script { font-size: calc(var(--W) * .068); margin: 1% 0 0; }
+  .cdpanel .num { font-size: calc(var(--W) * .18); }
+  .cdpanel .days { font-size: calc(var(--W) * .062); }
+  .cdpanel .clock b { font-size: calc(var(--W) * .052); }
+  .cdpanel .wx { margin-top: 1.5%; padding: 1.2% 4%; font-size: calc(var(--W) * .029); }
+  .cdpanel .wx b { font-size: calc(var(--W) * .055); }
   .cdpanel .wxdays { margin-top: 2%; }
-  .cdpanel .crew { margin-top: 3%; }
-  .cdpanel .crewrow { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px 2px; overflow: visible; padding-top: 6px; }
+  .cdpanel .crew { margin-top: calc(var(--W) * .01); }
+  .cdpanel { padding: calc(var(--W) * .05) calc(var(--W) * .06) calc(var(--W) * .055) !important; }
+  .cdpanel .crewrow { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px 3px; overflow: visible; padding-top: 4px; }
   .cdpanel .mate { width: auto; min-width: 0; }
   .cdpanel .fam { grid-column: span var(--n); display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 2px; padding: 3px 0 2px; border-radius: 14px; background: rgba(255,200,87,.12); box-shadow: inset 0 0 0 1px rgba(255,200,87,.35); }
   .cdpanel .mate.kid .av { transform: scale(.86); }
-  .crew .cknum { letter-spacing: .14em; color: #fff; }
-  .cdpanel .mate .av { width: calc(var(--W) * .075); height: calc(var(--W) * .075); font-size: calc(var(--W) * .034); border-width: 1.5px; }
-  .cdpanel .mate small { margin-top: 2px; font-size: calc(var(--W) * .019); }
-  .cdpanel .btnrow { flex-wrap: nowrap; margin-top: 3%; }
+  .ckrow { display: flex; flex-direction: column; align-items: center; gap: calc(var(--W) * .01); }
+  .cstat { display: flex; gap: 6px; }
+  .cstat span { display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px 1px 3px; border-radius: 999px; background: rgba(255,255,255,.1); font: 700 calc(var(--W) * .022)/1 DM; letter-spacing: .12em; text-transform: uppercase; color: #fff; }
+  .cstat b { display: inline-grid; place-items: center; min-width: 1.6em; height: 1.6em; padding: 0 .3em; border-radius: 999px; background: var(--gold); color: var(--night); font: 400 calc(var(--W) * .034)/1 Bebas; letter-spacing: .02em; }
+  .cstat .k b { background: var(--teal); }
+  .cstat.big { margin-top: 12px; gap: 8px; }
+  .cstat.big span { padding: 5px 14px 4px 5px; font-size: 13px; }
+  .cstat.big b { font-size: 22px; }
+  .cpgrid .cfam { grid-column: span var(--n); display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 10px; padding: 10px 4px 6px; border-radius: 20px; background: rgba(255,200,87,.1); box-shadow: inset 0 0 0 1px rgba(255,200,87,.35); }
+  .cdpanel .mate .av { width: calc(var(--W) * .074); height: calc(var(--W) * .074); font-size: calc(var(--W) * .036); border-width: 1.5px; }
+  .cdpanel .mate small { margin-top: 3px; font-size: calc(var(--W) * .024); overflow: visible; text-overflow: clip; }
+  .cdpanel .btnrow { flex-wrap: nowrap; margin-top: calc(var(--W) * .014); }
   .cdpanel .btnrow .btn { padding-left: 4%; padding-right: 4%; font-size: calc(var(--W) * .042); min-height: 0; height: calc(var(--W) * .08); padding-top: 0; padding-bottom: 0; white-space: nowrap; }
   .votepanel .script { font-size: calc(var(--W) * .07); }
   .votepanel .huge { font-size: calc(var(--W) * .13); }
@@ -503,7 +512,7 @@
       <button type="button" class="cpx" id="homePageClose">&#10005; Back</button></div>
     <div class="hsheetgal" id="homeSheetGal" aria-label="Photos of the house. Swipe for more."></div>
     <div id="homeSections"></div>
-    <p class="cptip">The exact check-in steps come from the host before the trip. Questions? Ask Nate.</p>
+    <p class="cptip">The exact check-in steps come from the host before the trip. Questions? Ask Vivian or Shellena.</p>
   </div>
 </section>
 <section class="hviewer" id="homeViewer" role="dialog" aria-modal="true" aria-label="House photos" hidden>
@@ -512,7 +521,7 @@
 </section>
 <section class="crewpage" id="crewPage" role="dialog" aria-modal="true" aria-labelledby="crewPageTitle" hidden>
   <div class="cpwrap">
-    <div class="cphead"><div><div class="cpk">EVERYONE ON THE TRIP</div><div class="cps">Meet the</div><h2 class="cph" id="crewPageTitle">Crew</h2></div>
+    <div class="cphead"><div><div class="cpk">EVERYONE ON THE TRIP</div><div class="cps">Meet the</div><h2 class="cph" id="crewPageTitle">Crew</h2><div class="cstat big" id="cpStat"></div></div>
       <button type="button" class="cpx" id="crewPageClose">&#10005; Back</button></div>
     <div class="cpgrid" id="crewGrid"></div>
     <p class="cptip">Tap your own circle to add or change your photo. Someone else coming? Tap <b>+ Add someone</b>.</p>
@@ -655,7 +664,7 @@
       '<div class="num" id="cd-days">0</div><div class="days">DAYS</div>' +
       '<div class="clock" role="timer" aria-live="off"><div><b id="cd-h">00</b><span>HRS</span></div><div><b id="cd-m">00</b><span>MIN</span></div><div><b id="cd-s">00</b><span>SEC</span></div></div>' +
       '<div id="wx"></div>' +
-      '<div class="crew" aria-labelledby="crewK"><div class="ck" id="crewK">WHO’S COMING<span class="cknum" id="crewCount"></span></div><div class="crewrow" id="crewRow"></div></div>' +
+      '<div class="crew" aria-labelledby="crewK"><div class="ckrow"><div class="ck" id="crewK">WHO’S COMING</div><div class="cstat" id="crewStat"></div></div><div class="crewrow" id="crewRow"></div></div>' +
       '<div class="btnrow"><a class="btn" href="cousins-trip.ics" download="cousins-trip.ics">+ iPhone calendar</a><a class="btn ghost" href="' + esc(gcal) + '" target="_blank" rel="noopener">+ Google Calendar</a></div>' +
       '</div>',
     home: () => {
@@ -1240,12 +1249,15 @@
     function render() {
       const list = ordered(people());
       const going = list.filter(m => !isOut(m)), kids = going.filter(m => KIDS.has(m.name.toLowerCase())).length, adults = going.length - kids;
-      if ($('crewCount')) $('crewCount').textContent = ' · ' + adults + ' adult' + (adults === 1 ? '' : 's') + ' · ' + kids + ' kid' + (kids === 1 ? '' : 's');
+      const stat = '<span><b>' + adults + '</b>' + (adults === 1 ? 'Adult' : 'Adults') + '</span><span class="k"><b>' + kids + '</b>' + (kids === 1 ? 'Kid' : 'Kids') + '</span>';
+      if ($('crewStat')) $('crewStat').innerHTML = stat;
+      if ($('cpStat')) $('cpStat').innerHTML = stat;
       const row = $('crewRow');
       if (row) row.innerHTML = groups(people()).map(g => Array.isArray(g) ? '<div class="fam" style="--n:' + g.length + '">' + g.map(mateBtn).join('') + '</div>' : mateBtn(g)).join('') +
         '<button type="button" class="mate add" data-crew="open" aria-label="See everyone"><div class="av">&rarr;</div><small>See all</small></button>';
-      $('crewGrid').innerHTML = list.map(m => '<button type="button" class="cm' + (isOut(m) ? ' out' : '') + '" data-who="' + esc(m.name) + '" aria-label="' + esc(m.name) + (m.photo ? ', change photo' : ', add a photo') + '">' + badge(m, true) +
-        '<b>' + esc(m.name) + '</b><i>' + (isOut(m) ? 'Can’t make it' : m.photo ? '' : 'Add a photo') + '</i></button>').join('') +
+      const cmBtn = m => '<button type="button" class="cm' + (isOut(m) ? ' out' : '') + '" data-who="' + esc(m.name) + '" aria-label="' + esc(m.name) + (m.photo ? ', change photo' : ', add a photo') + '">' + badge(m, true) +
+        '<b>' + esc(m.name) + '</b><i>' + (isOut(m) ? 'Can’t make it' : KIDS.has(m.name.toLowerCase()) ? 'Kid' : m.photo ? '' : 'Add a photo') + '</i></button>';
+      $('crewGrid').innerHTML = groups(people()).map(g => Array.isArray(g) ? '<div class="cfam" style="--n:' + g.length + '">' + g.map(cmBtn).join('') + '</div>' : cmBtn(g)).join('') +
         '<button type="button" class="cm add" data-who="" aria-label="Add someone new to the trip"><div class="av big">+</div><b>Add someone</b><i>New to the trip</i></button>';
       document.querySelectorAll('select.namepick').forEach(fillPicker);
     }

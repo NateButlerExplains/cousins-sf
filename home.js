@@ -37,7 +37,7 @@
         ['Address', '1089 D Street, Hayward, CA 94541'],
         ['Check-in', 'Thursday, July 22 at 4:00 PM'],
         ['Checkout', 'Sunday, July 25 at 10:00 AM. Late checkout may be possible if the host approves ($35 per hour).'],
-        ['Getting in', 'The host, Russell, sends check-in instructions before the trip. Nate will pass them along.'],
+        ['Getting in', 'The host, Russell, sends check-in instructions before the trip. Vivian or Shellena will pass them along.'],
         ['Parking', 'Free garage parking. Park in the driveway when you can, not in front of the neighbors’ houses.']
       ] },
       { title: 'Getting around', items: [
@@ -66,7 +66,7 @@
       ] },
       { title: 'If plans change', items: [
         ['Cancellation', 'Free cancellation before 4:00 PM on June 22. Partial refund before 4:00 PM on July 15.'],
-        ['Host', 'Russell. Message him through the Airbnb app on Nate’s reservation.']
+        ['Host', 'Russell. Vivian or Shellena can reach him through Airbnb if anything comes up.']
       ] }
     ]
   };
