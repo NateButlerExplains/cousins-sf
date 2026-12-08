@@ -34,7 +34,7 @@
       <div class="kick">Organizers only</div>
       <div class="script">Trip</div>
       <div class="huge">Admin</div>
-      <p class="lead">The shuttle and stays trackers, with links you can open or copy and share.</p>
+      <p class="lead">The shuttle tracker, with a link you can open or copy and share.</p>
     </div>
   </header>
 
@@ -63,7 +63,6 @@
   const { C, $, store, adminBar, isAdmin } = window.TRK;
   const base = location.href.split('#')[0].split('?')[0].replace(/admin\/(index\.html)?$/, '');
   const items = [
-    { name: 'Stays tracker', path: 'stays/', what: 'House options with photos, votes and a side-by-side comparison.' },
     { name: 'Shuttle tracker', path: 'shuttle/', what: 'Shuttle quotes side by side, with the pickup window from everyone’s flights.' }
   ];
   const ahash = s => { let h = 2166136261 >>> 0; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36); };

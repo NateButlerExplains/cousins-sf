@@ -97,6 +97,49 @@
   .panel.mappanel { padding: 5% 0 0; justify-content: flex-start; background: var(--night); }
   .mappanel .mhead { padding: 0 6%; }
   .mappanel .huge { font-size: calc(var(--W) * .15); }
+  /* our house */
+  .homepanel { padding: 0 !important; justify-content: flex-start !important; background: var(--night); }
+  .homepanel .hgal { position: absolute !important; inset: 0 0 38% 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; touch-action: pan-x; }
+  .homepanel .hgal::-webkit-scrollbar { display: none; }
+  .hph { flex: none; width: 100%; height: 100%; scroll-snap-align: start; border: 0; padding: 0; background: #241a3d; cursor: zoom-in; }
+  .hph img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+  .homepanel .hgshade { position: absolute !important; inset: 0 0 38% 0; pointer-events: none; background: linear-gradient(180deg, rgba(10,6,30,.85) 0%, rgba(10,6,30,.15) 34%, rgba(10,6,30,0) 60%, rgba(18,11,39,.95) 100%); }
+  .homepanel .htop { position: absolute !important; top: 3.5%; left: 0; right: 0; text-align: center; pointer-events: none; }
+  .homepanel .htop .script { font-size: calc(var(--W) * .085); margin: 1% 0 0; }
+  .homepanel .htop .huge { font-size: calc(var(--W) * .14); }
+  .homepanel .hcount { position: absolute !important; top: 55%; right: 3%; padding: .45em .8em .35em; border-radius: 999px; background: rgba(10,6,30,.7); font: 700 calc(var(--W) * .026)/1 DM; color: #fff; pointer-events: none; }
+  .homepanel .hinfo { position: absolute !important; left: 0; right: 0; bottom: 0; height: 38%; padding: 2.5% 4.5% 3%; display: flex; flex-direction: column; justify-content: space-between; background: var(--night); }
+  .haddr { display: flex; align-items: center; justify-content: center; gap: .45em; font: 700 calc(var(--W) * .041)/1.15 DM; color: #fff; text-decoration: none; }
+  .haddr .hpin { color: var(--coral); font-size: .8em; }
+  .hdates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2%; }
+  .hdates div { padding: 2.2% 2%; border-radius: 12px; background: rgba(255,255,255,.07); text-align: center; }
+  .hdates i { display: block; font: 700 calc(var(--W) * .02)/1 DM; font-style: normal; letter-spacing: .2em; color: var(--gold); }
+  .hdates b { display: block; margin-top: 4px; font: 400 calc(var(--W) * .045)/1 Bebas; letter-spacing: .03em; color: #fff; }
+  .hdates span { display: block; font: 500 calc(var(--W) * .024)/1.2 DM; color: var(--mute); }
+  .hstats { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 3.5%; font: 500 calc(var(--W) * .029)/1.2 DM; color: var(--mute); }
+  .hstats b { color: #fff; }
+  .homepanel .btnrow { margin-top: 0; }
+  .homepanel .btnrow .btn { font-size: calc(var(--W) * .042); min-height: 0; height: calc(var(--W) * .085); padding-top: 0; padding-bottom: 0; }
+  .hsec { margin-top: 22px; }
+  .hsec h3 { margin: 0 0 8px; font: 400 26px/1 Anton; text-transform: uppercase; color: var(--gold); letter-spacing: .02em; }
+  .hsec .hnote { margin: 0 0 8px; font: 500 13px/1.4 DM; color: var(--mute); }
+  .hsec .hrow { display: grid; grid-template-columns: 34% 1fr; gap: 10px; padding: 10px 0; border-top: 1px solid rgba(255,255,255,.1); font: 500 14px/1.4 DM; color: #fff; }
+  .hsec .hrow b { font-weight: 700; color: var(--mute); }
+  .hsec .hchips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hsec .hchips span { padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,.08); font: 600 13px/1 DM; color: #fff; }
+  .hsheetgal { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 16px -18px 0; padding: 0 18px; scrollbar-width: none; }
+  .hsheetgal::-webkit-scrollbar { display: none; }
+  .hsheetgal button { flex: none; width: 82%; aspect-ratio: 4/3; scroll-snap-align: center; border: 0; padding: 0; border-radius: 16px; overflow: hidden; background: #241a3d; cursor: zoom-in; }
+  .hsheetgal img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hcopy { margin-left: 8px; padding: 4px 10px; border: 0; border-radius: 999px; background: var(--gold); color: var(--night); font: 700 12px/1 DM; cursor: pointer; }
+  .hviewer { position: fixed; inset: 0; z-index: 40; background: #000; }
+  .hviewer[hidden] { display: none; }
+  .hvtrack { position: absolute; inset: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .hvtrack::-webkit-scrollbar { display: none; }
+  .hvtrack div { flex: none; width: 100%; height: 100%; scroll-snap-align: start; display: grid; place-items: center; }
+  .hvtrack img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .hvbar { position: absolute; top: calc(12px + env(safe-area-inset-top)); left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: center; color: #fff; font: 700 14px/1 DM; pointer-events: none; }
+  .hvbar button { pointer-events: auto; }
   .mapbox { position: relative; width: 100%; flex: 1; margin-top: 3%; display: flex; }
   #map { width: 100%; flex: 1; background: #e8e4dc; touch-action: pan-x pan-y; }
   .mapbox.exploring #map { touch-action: none; }
@@ -454,6 +497,19 @@
   <button type="button" class="mitem dim" id="adminBtn" aria-haspopup="dialog" aria-controls="adminSheet"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>Admin</button>
 </div>
 <button class="nowplaying" id="musicBtn" type="button" aria-label="Music off. Tap to play." aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M3 3l18 18" stroke-width="2.4"/></svg><i></i><i></i><i></i></button>
+<section class="crewpage" id="homePage" role="dialog" aria-modal="true" aria-labelledby="homePageTitle" hidden>
+  <div class="cpwrap">
+    <div class="cphead"><div><div class="cpk">CONGRATULATIONS, FAM</div><div class="cps">Our home in</div><h2 class="cph" id="homePageTitle">Hayward</h2></div>
+      <button type="button" class="cpx" id="homePageClose">&#10005; Back</button></div>
+    <div class="hsheetgal" id="homeSheetGal" aria-label="Photos of the house. Swipe for more."></div>
+    <div id="homeSections"></div>
+    <p class="cptip">The exact check-in steps come from the host before the trip. Questions? Ask Nate.</p>
+  </div>
+</section>
+<section class="hviewer" id="homeViewer" role="dialog" aria-modal="true" aria-label="House photos" hidden>
+  <div class="hvtrack" id="hvTrack"></div>
+  <div class="hvbar"><span id="hvCount"></span><button type="button" class="cpx" id="hvClose">&#10005; Close</button></div>
+</section>
 <section class="crewpage" id="crewPage" role="dialog" aria-modal="true" aria-labelledby="crewPageTitle" hidden>
   <div class="cpwrap">
     <div class="cphead"><div><div class="cpk">EVERYONE ON THE TRIP</div><div class="cps">Meet the</div><h2 class="cph" id="crewPageTitle">Crew</h2></div>
@@ -524,6 +580,7 @@
 
 <script src="config.js"></script>
 <script src="recs.js"></script>
+<script src="home.js"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
 <script>
   const C = window.TRIP_CONFIG || {};
@@ -536,6 +593,7 @@
     P('01', null, 'Cousins Trip San Francisco, July 22 to 25, 2027', 'The plan', 'Four days by the bay',
       [['When', 'Thursday, July 22 through Sunday, July 25, 2027'], ['Where', 'San Francisco, California'], ['How', 'Swipe through. Every page is one idea for the trip.']]),
     { kind: 'countdown' },
+    { kind: 'home' },
     P('02', 'thu', 'Thursday 4 PM: sundaes by the bay at Ghirardelli Square', 'Thursday · 4 PM', 'Sundaes by the bay',
       [['Where', 'Ghirardelli Square, on the waterfront by Fisherman’s Wharf'], ['Do', 'Hot fudge sundaes and the first group photo of the trip'], ['Then', 'A slow walk along Aquatic Park and the bay']], [37.8059, -122.4229]),
     P('03', 'thu', 'Thursday night: welcome dinner at the wharf with the Pier 39 sea lions', 'Thursday · 6:30 PM', 'Welcome to the wharf',
@@ -600,6 +658,22 @@
       '<div class="crew" aria-labelledby="crewK"><div class="ck" id="crewK">WHO’S COMING<span class="cknum" id="crewCount"></span></div><div class="crewrow" id="crewRow"></div></div>' +
       '<div class="btnrow"><a class="btn" href="cousins-trip.ics" download="cousins-trip.ics">+ iPhone calendar</a><a class="btn ghost" href="' + esc(gcal) + '" target="_blank" rel="noopener">+ Google Calendar</a></div>' +
       '</div>',
+    home: () => {
+      const H = window.TRIP_HOME || { photos: [], stats: [] };
+      const im = (u, w) => u + '?im_w=' + w;
+      return '<div class="panel homepanel">' +
+        '<div class="hgal" id="hGal" aria-label="Photos of our house. Swipe for more.">' + H.photos.map((u, k) =>
+          '<button type="button" class="hph" data-ph="' + k + '" aria-label="Photo ' + (k + 1) + ' of ' + H.photos.length + '. Tap to see it big."><img src="' + im(u, 720) + '" alt="" ' + (k < 2 ? '' : 'loading="lazy" ') + 'draggable="false"></button>').join('') + '</div>' +
+        '<div class="hgshade"></div>' +
+        '<div class="htop"><div class="kick">CONGRATULATIONS, FAM</div><div class="script">We got the</div><div class="huge">House!</div></div>' +
+        '<div class="hcount" id="hCount">1 / ' + H.photos.length + ' &middot; swipe</div>' +
+        '<div class="hinfo">' +
+          '<a class="haddr" href="https://maps.google.com/?q=' + encodeURIComponent(H.mapsQuery || '') + '" target="_blank" rel="noopener"><span class="hpin" aria-hidden="true">&#9679;</span>' + esc(H.address || '') + '</a>' +
+          '<div class="hdates"><div><i>CHECK-IN</i><b>' + esc(H.checkIn.day) + '</b><span>' + esc(H.checkIn.time) + '</span></div><div><i>CHECKOUT</i><b>' + esc(H.checkOut.day) + '</b><span>' + esc(H.checkOut.time) + '</span></div><div><i>BART</i><b>10-min walk</b><span>~32 min to SF</span></div></div>' +
+          '<div class="hstats">' + H.stats.map(([n, l]) => '<span><b>' + esc(n) + '</b> ' + esc(l) + '</span>').join('') + '</div>' +
+          '<div class="btnrow"><button type="button" class="btn" id="homeMore">All the details</button><a class="btn ghost" href="https://maps.google.com/?q=' + encodeURIComponent(H.mapsQuery || '') + '" target="_blank" rel="noopener">Directions</a></div>' +
+        '</div></div>';
+    },
     map: () =>
       '<div class="panel mappanel">' +
       '<div class="mhead"><div class="kick">EVERY STOP, ONE CITY</div><div class="huge">The Map</div></div>' +
@@ -648,7 +722,7 @@
     s.className = 'slide'; s.dataset.day = p.day || '';
     s.setAttribute('aria-label', 'Page ' + (i + 1) + ' of ' + pages.length);
     if (p.kind) {
-      const bg = { countdown: '01', map: '12', rsvp: '04', vote: '05', photos: '12' }[p.kind];
+      const bg = { countdown: '01', home: '04', map: '12', rsvp: '04', vote: '05', photos: '12' }[p.kind];
       s.innerHTML = '<div class="blur" style="background-image:url(img/' + bg + '-thumb.jpg)"></div>' + builders[p.kind]();
     } else {
       const rows = p.rows.map(r => '<div class="row"><div class="k">' + esc(r[0]) + '</div><div class="v">' + esc(r[1]) + '</div></div>').join('');
@@ -669,6 +743,42 @@
     d.addEventListener('click', () => go(i));
     dots.appendChild(d);
   });
+
+  /* our house: swipe gallery, full-screen photo viewer, and the details sheet */
+  (function () {
+    const H = window.TRIP_HOME; if (!H || !$('hGal')) return;
+    const gal = $('hGal'), cnt = $('hCount');
+    gal.addEventListener('scroll', () => { const k = Math.round(gal.scrollLeft / gal.clientWidth); cnt.innerHTML = (k + 1) + ' / ' + H.photos.length + (k ? '' : ' &middot; swipe'); }, { passive: true });
+    ['touchstart', 'touchmove', 'pointerdown'].forEach(ev => gal.addEventListener(ev, e => e.stopPropagation(), { passive: true }));
+    const viewer = $('homeViewer'), vt = $('hvTrack'); let vBack, built = false;
+    function openViewer(k) {
+      if (!built) { vt.innerHTML = H.photos.map(u => '<div><img src="' + u + '?im_w=1440" alt="" loading="lazy"></div>').join(''); built = true; }
+      vBack = document.activeElement; viewer.hidden = false; document.body.classList.add('fopen');
+      requestAnimationFrame(() => { vt.scrollLeft = k * vt.clientWidth; $('hvCount').textContent = (k + 1) + ' / ' + H.photos.length; });
+      setTimeout(() => $('hvClose').focus(), 30);
+    }
+    function closeViewer() { viewer.hidden = true; if ($('homePage').hidden) document.body.classList.remove('fopen'); vBack && vBack.focus && vBack.focus(); }
+    vt.addEventListener('scroll', () => { $('hvCount').textContent = (Math.round(vt.scrollLeft / vt.clientWidth) + 1) + ' / ' + H.photos.length; }, { passive: true });
+    $('hvClose').addEventListener('click', closeViewer);
+    viewer.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') closeViewer();
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') vt.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * vt.clientWidth, behavior: 'smooth' }); });
+    gal.addEventListener('click', e => { const b = e.target.closest('[data-ph]'); if (b) openViewer(+b.dataset.ph); });
+    const page = $('homePage'); let pBack;
+    $('homeSheetGal').innerHTML = H.photos.map((u, k) => '<button type="button" data-ph="' + k + '" aria-label="Photo ' + (k + 1) + '"><img src="' + u + '?im_w=720" alt="" loading="lazy"></button>').join('');
+    $('homeSheetGal').addEventListener('click', e => { const b = e.target.closest('[data-ph]'); if (b) openViewer(+b.dataset.ph); });
+    $('homeSections').innerHTML = H.sections.map(sec => '<section class="hsec"><h3>' + esc(sec.title) + '</h3>' + (sec.note ? '<p class="hnote">' + esc(sec.note) + '</p>' : '') +
+      (sec.chips ? '<div class="hchips">' + sec.chips.map(c => '<span>' + esc(c) + '</span>').join('') + '</div>' : '') +
+      (sec.items || []).map(([k, v]) => '<div class="hrow"><b>' + esc(k) + '</b><span>' + esc(v) + (k === 'Address' ? '<button type="button" class="hcopy" data-copyaddr>Copy</button>' : '') + '</span></div>').join('') + '</section>').join('') +
+      '<div class="btnrow" style="margin-top:22px"><a class="btn" href="https://maps.google.com/?q=' + encodeURIComponent(H.mapsQuery) + '" target="_blank" rel="noopener">Directions</a><a class="btn ghost" href="' + esc(H.listing) + '" target="_blank" rel="noopener">See it on Airbnb</a></div>';
+    $('homeSections').addEventListener('click', e => { const b = e.target.closest('[data-copyaddr]'); if (!b) return;
+      (navigator.clipboard ? navigator.clipboard.writeText(H.address) : Promise.reject()).then(() => { b.textContent = 'Copied!'; setTimeout(() => { b.textContent = 'Copy'; }, 1500); }).catch(() => prompt('Copy the address:', H.address)); });
+    function openPage() { pBack = document.activeElement; page.hidden = false; page.scrollTop = 0; document.body.classList.add('fopen'); setTimeout(() => $('homePageClose').focus(), 30); }
+    function closePage() { page.hidden = true; document.body.classList.remove('fopen'); pBack && pBack.focus && pBack.focus(); }
+    $('homeMore').addEventListener('click', openPage);
+    $('homePageClose').addEventListener('click', closePage);
+    page.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape' && viewer.hidden) closePage(); });
+    window.cousinsOpenHome = openPage;
+  })();
 
   /* countdown */
   const two = n => String(n).padStart(2, '0');
@@ -718,7 +828,7 @@
     // Our place: the Hayward house, shown at the general area near Hayward BART (exact address not shared)
     const HOME = [37.6705, -122.0820];
     L.marker(HOME, { icon: L.divIcon({ className: '', html: '<div class="homepin"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg></div>', iconSize: [38, 38], iconAnchor: [19, 19] }), title: 'Our place, Hayward' })
-      .addTo(map).bindPopup('<b>Our place</b>Hayward &middot; 8 bedrooms, 7.5 baths<br>About a 10-min walk to Hayward BART, then about 35 min to downtown SF');
+      .addTo(map).bindPopup('<b>Our place</b>Hayward &middot; 8 bedrooms, 7.5 baths<br>About a 10-min walk to Hayward BART, then about 35 min to downtown SF<br><a href="#" data-go="' + pages.findIndex(p => p.kind === 'home') + '">See the house &rarr;</a>');
     const BART_HAYWARD = [37.6699, -122.0870];
     L.marker(BART_HAYWARD, { icon: L.divIcon({ className: '', html: '<div class="bartpin">BART</div>', iconSize: [44, 22], iconAnchor: [50, -8] }), title: 'Hayward BART' })
       .addTo(map).bindPopup('<b>Hayward BART</b>Direct Green line to downtown SF, about 32 min to Embarcadero');
@@ -994,8 +1104,7 @@
     const sheet = $('adminSheet'), base = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
     const trackers = [
       { name: 'Admin page', path: 'admin/', what: 'Everything on this panel, on its own page with its own link to share with organizers.' },
-      { name: 'Shuttle tracker', path: 'shuttle/', what: 'Quotes from shuttle companies, side by side, with the shuttle window from everyone\u2019s flights.' },
-      { name: 'Stays tracker', path: 'stays/', what: 'Airbnb options with photos, votes and a side-by-side comparison.' }
+      { name: 'Shuttle tracker', path: 'shuttle/', what: 'Quotes from shuttle companies, side by side, with the shuttle window from everyone\u2019s flights.' }
     ];
     const ahash = s => { let h = 2166136261 >>> 0; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36); };
     const isAdmin = () => C.adminHash && store.get('cousins-admin') === C.adminHash;
