@@ -6,7 +6,7 @@
     title: 'Massive 8BR Home in Hayward',
     address: '1089 D Street, Hayward, CA 94541',
     mapsQuery: '1089 D Street, Hayward, CA 94541',
-    lat: 37.6705, lng: -122.0820,
+    lat: 37.6716, lng: -122.0792,
     listing: 'https://www.airbnb.com/rooms/1446095064118988824',
     host: 'Russell',
     checkIn: { day: 'Thu, July 22', time: '4:00 PM' },
@@ -41,7 +41,7 @@
         ['Parking', 'Free garage parking. Park in the driveway when you can, not in front of the neighbors’ houses.']
       ] },
       { title: 'Getting around', items: [
-        ['BART', 'Hayward BART is about a 10-minute walk.'],
+        ['BART', 'Hayward BART is about a 12-minute walk (half a mile). Tap “BART to the city” below for the route.'],
         ['Downtown SF', 'Direct Green line, about 32 minutes to Embarcadero. About $5 each way.'],
         ['Oakland airport (OAK)', 'About 15–20 minutes by car.'],
         ['SFO', 'About 30–40 minutes by car over the San Mateo Bridge, longer in traffic.']
